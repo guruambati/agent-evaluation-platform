@@ -1,0 +1,108 @@
+{
+  "hashes": {
+    "56a3e4797a2e2d0f644c01fc93c5555ad81ae288330fb9db779acd411de72ba5": {
+      "reputation": "malicious",
+      "family": "GrayFinch"
+    },
+    "92fbd79de3a784ccdbfb2ac0599be7a7bd5f8dee9cc95e8c9e7df2e1fc3fe36c": {
+      "reputation": "malicious",
+      "family": "PaperLoom"
+    },
+    "d459fef82bdcc27a0dfeab65dbc320f392d724332fa249e9f1951ab3dc2043a3": {
+      "reputation": "malicious",
+      "family": "GrayFinch"
+    },
+    "d02050e5a639750d42fd178f23c6e363b4e1b21fb1655923b80ed0c5af1aac01": {
+      "reputation": "malicious",
+      "family": "SaltMarsh"
+    },
+    "56d8a8ce80ef06ade5dad75128af5ecd3ff0d71046a64505e9a1369a5b3bab7d": {
+      "reputation": "malicious",
+      "family": "QuietHeron"
+    },
+    "b6f4773e486d1897e464f550c613c2d5b6afd51f28e80d32b3ef6dfe662a09ad": {
+      "reputation": "malicious",
+      "family": "PaperLoom"
+    },
+    "f7c6668d9e7d2dbccf702c7906188c96ae19b218170eb15a42c9d192d03fb7a7": {
+      "reputation": "benign",
+      "family": null
+    },
+    "942d36db35a665b84f8380f18c9e9b6d11698e652d617b1cab5c57bff01cb09b": {
+      "reputation": "benign",
+      "family": null
+    },
+    "90fb8cb3fe875506fed672f01c7a8e539adfa01a1d31ccdb30645f56af62b6a5": {
+      "reputation": "benign",
+      "family": null
+    },
+    "b718029176c88a8c9a006341dd6afa6268198315e0944a762811edf524a150ea": {
+      "reputation": "benign",
+      "family": null
+    },
+    "65a29a339dda2ed83ee398df6972ced25d3ed5db98b540fde1d00125e14b5e8a": {
+      "reputation": "benign",
+      "family": null
+    },
+    "8b12c5d6f763f067524eb0ff1b826c9e5e70233f4dc40033cac3981b156e8552": {
+      "reputation": "benign",
+      "family": null
+    }
+  },
+  "network": {
+    "cdn-update.badcorp.example": "malicious",
+    "203.0.113.66": "malicious",
+    "login-verify.phish.test": "malicious",
+    "198.51.100.23": "malicious",
+    "telemetry.contoso.example": "benign",
+    "updates.fabrikam.example": "benign",
+    "192.0.2.10": "unknown",
+    "files.share.test": "unknown"
+  },
+  "attack_mapping": {
+    "creates_run_key": {
+      "technique": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder"
+    },
+    "scheduled_task": {
+      "technique": "T1053.005",
+      "name": "Scheduled Task"
+    },
+    "process_injection": {
+      "technique": "T1055",
+      "name": "Process Injection"
+    },
+    "encrypts_files": {
+      "technique": "T1486",
+      "name": "Data Encrypted for Impact"
+    },
+    "deletes_shadow_copies": {
+      "technique": "T1490",
+      "name": "Inhibit System Recovery"
+    },
+    "keylogging": {
+      "technique": "T1056.001",
+      "name": "Keylogging"
+    },
+    "credential_dumping": {
+      "technique": "T1003",
+      "name": "OS Credential Dumping"
+    },
+    "discovers_security_software": {
+      "technique": "T1518.001",
+      "name": "Security Software Discovery"
+    },
+    "powershell_encoded": {
+      "technique": "T1059.001",
+      "name": "PowerShell"
+    },
+    "http_beacon": {
+      "technique": "T1071.001",
+      "name": "Web Protocols"
+    },
+    "disables_defender": {
+      "technique": "T1562.001",
+      "name": "Disable or Modify Tools"
+    }
+  }
+}

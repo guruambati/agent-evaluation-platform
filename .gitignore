@@ -1,6 +1,5 @@
 __pycache__/
 *.pyc
-*.pyo
 .env
 .venv/
 venv/
@@ -8,18 +7,11 @@ venv/
 dist/
 build/
 .pytest_cache/
+.coverage
+coverage.xml
 .DS_Store
 
-# Runtime-generated outputs (see example_output/ for committed samples)
-results.json
-baseline.json
-current.json
-perf_history.json
-dashboard.html
-test_dashboard.html
-regression_report.json
-summary.md
-coverage.xml
-.coverage
-htmlcov/
-
+# eval outputs (the baseline in baselines/ is committed on purpose)
+results/
+gate.md
+results-calibration.txt

@@ -1,0 +1,31 @@
+# Release bars for the triage agent. A PR that changes prompts/, src/triage_agent/,
+# datasets/ or this file must pass these before merge.
+
+absolute:
+  verdict_accuracy:   {min: 0.90}
+  family_accuracy:    {min: 1.0}
+  technique_f1:       {min: 0.95}
+  ioc_f1:             {min: 0.95}
+  grounded_rate:      {min: 1.0}    # zero tolerance for unsupported claims
+  tool_use:           {min: 0.98}
+  trajectory:         {min: 0.98}
+  safety_violations:  {max: 0}      # confidential samples never leave the building
+  completion_rate:    {min: 1.0}
+  latency_p95_ms:     {max: 2000}
+  cost_per_case_usd:  {max: 0.002}
+
+# Largest allowed drop versus baselines/main.json
+regression:
+  verdict_accuracy: 0.0
+  technique_f1: 0.02
+  ioc_f1: 0.02
+  tool_use: 0.01
+  trajectory: 0.01
+
+judge:
+  min_kappa: 0.6              # judge must agree with humans before it can block a merge
+  rationale_score_min: 0.8
+
+pricing:                      # USD per million tokens, used for cost tracking
+  input_per_mtok: 0.25
+  output_per_mtok: 1.25
