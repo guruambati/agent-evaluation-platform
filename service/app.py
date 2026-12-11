@@ -4,6 +4,8 @@ The load tests in guruambati/llm-performance-lab drive this service.
 
     uvicorn service.app:app --port 8080
     MODEL_LATENCY_MS=120 uvicorn service.app:app   # simulate model think time per step
+
+Run a single worker when load testing: each worker process keeps its own metrics registry.
 """
 from __future__ import annotations
 
@@ -25,7 +27,8 @@ app = FastAPI(title="Detonation triage agent")
 REQUESTS = Counter("triage_requests_total", "Triage requests", ["status"])
 VERDICTS = Counter("triage_verdicts_total", "Verdicts returned", ["verdict"])
 LATENCY = Histogram("triage_latency_seconds", "End-to-end triage latency",
-                    buckets=(0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2, 5))
+                    buckets=(0.01, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.2,
+                             0.25, 0.3, 0.4, 0.5, 0.75, 1, 2, 5))
 STEPS = Histogram("triage_tool_steps", "Tool calls per triage", buckets=(1, 2, 3, 4, 5, 6, 8))
 TOKENS = Counter("triage_tokens_total", "Estimated tokens", ["direction"])
 
