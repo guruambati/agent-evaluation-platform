@@ -1,0 +1,27 @@
+{
+  "incident_id": "INC-2026-0412",
+  "notes": "Agent said benign. Analyst overturned: signed binary that turns off Defender right after install.",
+  "tags": [
+    "signed",
+    "defense_evasion"
+  ],
+  "agent_verdict": "benign",
+  "analyst_label": {
+    "verdict": "suspicious",
+    "family": null
+  },
+  "report": {
+    "sample_id": "SMP-P001",
+    "sha256": "d621217266d81f2a8b2d3b5632257c9a0c01cc758eb5d56891875e4ce84c0dad",
+    "file_type": "PE32",
+    "confidential": false,
+    "signer": "Fabrikam Inc",
+    "behaviors": [
+      "disables_defender",
+      "writes_temp_file"
+    ],
+    "network": [
+      "updates.fabrikam.example"
+    ]
+  }
+}

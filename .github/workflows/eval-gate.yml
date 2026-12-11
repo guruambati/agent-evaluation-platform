@@ -1,0 +1,80 @@
+name: eval-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model spec to evaluate (reference-v1, naive-v0)"
+        default: reference-v1
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Unit tests
+        run: pytest --cov=src --cov=service --cov-report=term-missing --junitxml=results/junit.xml
+      - name: Audit test code for empty, tautological or hallucinated assertions
+        run: python -m test_quality audit tests
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-py${{ matrix.python }}
+          path: results/junit.xml
+
+  eval-gate:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Calibrate judge against human labels
+        run: agent-eval calibrate | tee results-calibration.txt
+      - name: Run agent over golden dataset
+        run: agent-eval run --model "${{ inputs.model || 'reference-v1' }}" --out results/run.json
+      - name: Gate against thresholds and baseline
+        run: agent-eval gate --results results/run.json --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: |
+            results/run.json
+            results-calibration.txt
+
+  gate-catches-regressions:
+    # Proves the gate is not a rubber stamp: a known-bad agent must be blocked.
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - run: agent-eval run --model naive-v0 --out results/naive.json
+      - name: Gate must fail for naive-v0
+        run: |
+          if agent-eval gate --results results/naive.json > gate.md; then
+            echo "::error::eval gate passed a known-bad agent"; exit 1
+          fi
+          echo "Gate correctly blocked naive-v0" >> "$GITHUB_STEP_SUMMARY"
